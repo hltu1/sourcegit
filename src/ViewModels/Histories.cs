@@ -28,7 +28,9 @@ namespace SourceGit.ViewModels
                 else
                     _searchCommitContext.EndSearch();
 
-                SetProperty(ref _isSearchingCommits, value);
+                // Re-run the previous search (if any) so the results come back with the kept search term.
+                if (SetProperty(ref _isSearchingCommits, value) && value)
+                    _searchCommitContext.StartSearch();
             }
         }
 
